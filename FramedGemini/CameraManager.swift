@@ -229,10 +229,14 @@ final class CameraManager: NSObject, ObservableObject {
             } catch {
                 await MainActor.run { self.isAnalyzing = false }
             }
-            self.stateLock.lock()
-            self.coachBusy = false
-            self.stateLock.unlock()
+            self.clearCoachBusy()
         }
+    }
+
+    private func clearCoachBusy() {
+        stateLock.lock()
+        coachBusy = false
+        stateLock.unlock()
     }
 }
 
